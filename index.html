@@ -39,10 +39,12 @@ section{border-bottom:1px solid var(--line);padding:76px 0}.head h2{letter-spaci
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column;gap:8px}.links{display:flex;font-size:.8rem;gap:10px}.featured{grid-column:auto}section[id]{scroll-margin-top:145px}}
 @media(max-width:560px){.hero{padding:56px 0}.stats{gap:6px}.stat strong{font-size:1.3rem}.stat span{font-size:.72rem}section{padding:48px 0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+button.btn{font:inherit;font-weight:700;cursor:pointer}#print-resume{display:none}
+@media print{@page{size:A4;margin:14mm}body{background:white!important;color:black!important}body>*{display:none!important}body>#print-resume{display:block!important;font:10pt/1.35 Arial,sans-serif;color:#111}#print-resume h1{font-size:23pt;line-height:1.1;margin:0 0 5pt;letter-spacing:0}#print-resume h2{font-size:12pt;border-bottom:1px solid #777;margin:12pt 0 5pt;padding-bottom:3pt;break-after:avoid}#print-resume h3{font-size:10pt;margin:6pt 0 2pt;break-after:avoid}#print-resume p{margin:2pt 0 5pt}#print-resume a{color:#111;text-decoration:none;overflow-wrap:anywhere}#print-resume .resume-entry{break-inside:avoid}}
 </style>
 </head>
 <body>
-<nav><div class="container nav"><a class="logo" href="#top">SALMA<i>.cyber</i></a><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#uiux">UI/UX</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="container nav"><a class="logo" href="#top">SALMA<i>.cyber</i></a><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#uiux">UI/UX</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></div></nav>
 
 <main id="top">
 <header class="hero"><div class="container hero-grid">
@@ -128,8 +130,9 @@ section{border-bottom:1px solid var(--line);padding:76px 0}.head h2{letter-spaci
 <div class="card"><h3>TryHackMe Top 1%</h3><p>Top 1% globally with 410+ rooms completed, reflecting continued hands-on security practice.</p><div class="tags"><span class="tag">TryHackMe</span><span class="tag">Hands-on Labs</span></div></div>
 </div></div></section>
 
+<section id="resume"><div class="container"><div class="head"><div class="eyebrow">07 / Resume</div><h2>Download my resume</h2><p>Generate an ATS-friendly resume directly from my latest portfolio information.</p></div><div class="card"><h3>Salma Ahmed — Cybersecurity Resume</h3><p>Professional experience, technical skills, projects and credentials in a clean, single-column format.</p><div class="actions"><button type="button" class="btn primary" id="resume-generate">Generate &amp; Download Resume</button></div><p style="margin-top:12px">Choose Save as PDF in the print dialog.</p></div></div></section>
 <section id="contact"><div class="container">
-<div class="head"><div class="eyebrow">07 / Contact</div><h2>Let's connect.</h2><p>Open to cybersecurity, VAPT, SOC, GRC, network security and network engineering opportunities.</p></div>
+<div class="head"><div class="eyebrow">08 / Contact</div><h2>Let's connect.</h2><p>Open to cybersecurity, VAPT, SOC, GRC, network security and network engineering opportunities.</p></div>
 <div class="contact">
 <a href="mailto:salmacyber2025@gmail.com"><strong>Email</strong><span>salmacyber2025@gmail.com</span></a>
 <a href="https://github.com/Salma1604ltsu" target="_blank" rel="noreferrer"><strong>GitHub</strong><span>github.com/Salma1604ltsu</span></a>
@@ -138,5 +141,22 @@ section{border-bottom:1px solid var(--line);padding:76px 0}.head h2{letter-spaci
 </div></div></section>
 </main>
 <footer><div class="container foot"><span>© 2026 Salma Ahmed</span><span>Cybersecurity Portfolio · Built with HTML & CSS</span></div></footer>
+<article id="print-resume" aria-hidden="true"></article>
+<script>
+document.getElementById('resume-generate').addEventListener('click',function(){
+const out=document.getElementById('print-resume');out.replaceChildren();
+const add=(tag,value,parent=out)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+const read=(sel,root=document)=>root.querySelector(sel)?.textContent.trim()||'';
+add('h1',read('.hero h1'));add('p',read('.hero h2'));
+const contacts=Array.from(document.querySelectorAll('#contact a')).filter(a=>['Email','GitHub','LinkedIn'].includes(read('strong',a)));
+const line=add('p','');contacts.forEach((a,i)=>{if(i)line.append(' | ');const link=add('a',a.getAttribute('href').replace(/^mailto:/,''),line);link.href=a.href;});
+add('h2','Professional Summary');add('p',read('#about .head p'));
+add('h2','Professional Experience');document.querySelectorAll('#experience .item').forEach(item=>{const e=add('div','');e.className='resume-entry';add('h3',read('h3',item));add('p',read('.date',item));add('p',read('p',item));});
+add('h2','Technical Skills');document.querySelectorAll('#skills .grid .card').forEach(c=>add('p',read('h3',c)+': '+Array.from(c.querySelectorAll('.tag')).map(t=>t.textContent.trim()).join(', ')));
+add('h2','Projects & Write-ups');document.querySelectorAll('#projects .card').forEach(c=>{const e=add('div','');e.className='resume-entry';add('h3',read('h3',c).replace(/↗/g,''));add('p',read('p',c));if(c.href){const a=add('a',c.href,e);a.href=c.href;}});
+add('h2','Certifications & Achievements');document.querySelectorAll('#credentials .card').forEach(c=>add('p',read('h3',c).replace(/↗/g,'')+' — '+read('p',c)));
+window.print();
+});
+</script>
 </body>
 </html>
