@@ -29,6 +29,16 @@ section{padding:92px 0}.head{margin-bottom:34px}.head h2{font-size:2.25rem;margi
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:850px){.hero-grid,.contact{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.links{display:none}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:82px 0 65px}section{padding:68px 0}}
+/* Cybersecurity visual system */
+:root{--bg:#080c0a;--panel:#101813;--panel2:#14231b;--text:#edf9f0;--muted:#a5b9ac;--accent:#6cf598;--blue:#b2eac2;--line:#294033}
+body{background:radial-gradient(ellipse at 85% 9%,#123322 0,transparent 40%),var(--bg)}
+nav{background:rgba(8,12,10,.94)}.nav{min-height:76px;height:auto;gap:20px;padding-block:14px}.logo{font-family:ui-monospace,monospace}.links{flex-wrap:wrap;gap:16px}
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden;background-image:linear-gradient(#6cf59809 1px,transparent 1px),linear-gradient(90deg,#6cf59809 1px,transparent 1px);background-size:36px 36px}
+.hero h2{color:var(--text)}.hero h1{letter-spacing:-.065em}.hero-grid{grid-template-columns:1.2fr .8fr}.terminal{background:#070d09;border-color:#375c43;border-radius:12px;box-shadow:0 0 60px #6cf5980c}.tbar{background:#132019}.tbar:before{content:"● ● ● ";color:var(--accent);margin-right:10px}.tbody{overflow-wrap:anywhere}.primary{box-shadow:0 5px 24px #6cf59820}.btn{border-radius:7px}
+section{border-bottom:1px solid var(--line);padding:76px 0}.head h2{letter-spacing:-.035em;font-size:clamp(1.8rem,4vw,2.8rem)}.eyebrow,.date,.tag{font-family:ui-monospace,monospace}.card{background:linear-gradient(145deg,#14211a,#0d1510);border-radius:10px}.card:hover,.btn:hover{border-color:var(--accent)}.card h3{line-height:1.35}.tag{color:#b5dcc2;border-radius:4px;background:#16251b}.featured{border-color:#6cf598;grid-column:span 2}.featured .eyebrow{margin-bottom:12px}.contact a:hover{border-color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}section[id]{scroll-margin-top:100px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.stat{border-top:1px solid var(--line);padding-top:12px}.stat strong{display:block;color:var(--accent);font:700 1.7rem ui-monospace,monospace}.stat span{font-size:.8rem;color:var(--muted)}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column;gap:8px}.links{display:flex;font-size:.8rem;gap:10px}.featured{grid-column:auto}section[id]{scroll-margin-top:145px}}
+@media(max-width:560px){.hero{padding:56px 0}.stats{gap:6px}.stat strong{font-size:1.3rem}.stat span{font-size:.72rem}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -43,9 +53,11 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <p>I work across vulnerability assessment and penetration testing, SOC operations, network security, risk identification and GRC-focused security practices. My current role combines hands-on security assessments with collaboration across development and infrastructure teams.</p>
 <div class="actions">
 <a class="btn primary" href="#projects">View Security Work</a>
+<a class="btn" href="https://www.linkedin.com/in/salma-ahmed-b511952b8/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
 <a class="btn" href="mailto:salmacyber2025@gmail.com">Email Me</a>
 <a class="btn" href="https://github.com/Salma1604ltsu" target="_blank" rel="noreferrer">GitHub ↗</a>
 </div>
+<div class="stats"><div class="stat"><strong>410+</strong><span>TryHackMe rooms</span></div><div class="stat"><strong>Top 1%</strong><span>TryHackMe ranking</span></div><div class="stat"><strong>VAPT</strong><span>Security focus</span></div></div>
 </div>
 <div class="terminal">
 <div class="tbar">salma@security-lab:~$</div>
@@ -53,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <div><span class="g">$ whoami</span></div><div>cybersecurity_analyst</div>
 <br><div><span class="g">$ focus</span></div><div>VAPT / SOC / GRC / Network Security</div>
 <br><div><span class="g">$ current_role</span></div><div><span class="b">Cyber Security Expert</span></div>
-<div><span class="g">$ tryhackme</span></div><div><span class="b">Top 1% · 350+ rooms</span></div>
+<div><span class="g">$ tryhackme</span></div><div><span class="b">Top 1% · 410+ rooms</span></div>
 </div></div>
 </div></header>
 
@@ -75,7 +87,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 </div></div></section>
 
 <section id="experience"><div class="container">
-<div class="head"><div class="eyebrow">02 / Experience</div><h2>Professional journey</h2></div>
+<div class="head"><div class="eyebrow">03 / Experience</div><h2>Professional journey</h2></div>
 <div class="timeline">
 <div class="item"><div class="date">Jul 2026 — Present</div><h3>Cyber Security Expert · Photon Softwares</h3><p class="muted">Conduct VAPT across web and application environments; perform security assessments, vulnerability analysis and risk identification; collaborate with development teams to strengthen application and infrastructure security.</p></div>
 <div class="item"><div class="date">Jan 2026 — Jun 2026</div><h3>UI/UX Designer · Photon Softwares</h3><p class="muted">Designed responsive web and mobile interfaces in Figma, created wireframes, prototypes and user flows, and partnered with developers on implementation.</p></div>
@@ -84,8 +96,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 </div></div></section>
 
 <section id="projects"><div class="container">
-<div class="head"><div class="eyebrow">03 / Projects</div><h2>Selected security work</h2><p>Projects selected from your current GitHub portfolio and resume.</p></div>
+<div class="head"><div class="eyebrow">04 / Projects</div><h2>Selected security work</h2><p>Explore my security projects, practical lab documentation and vulnerability assessment work.</p></div>
 <div class="grid">
+<a class="card featured" href="https://github.com/Salma1604ltsu/TryHackMe-Re-Testing-Writeup" target="_blank" rel="noreferrer"><div class="eyebrow">Featured write-up / 01</div><h3>Vulnerability Re-Testing ↗</h3><p>VAPT case study documenting remediation validation, SQL injection analysis and evidence-based security reporting. Lab evidence pending verification.</p><div class="tags"><span class="tag">Burp Suite</span><span class="tag">TryHackMe</span><span class="tag">VAPT</span></div></a>
 <a class="card" href="https://webguard-ygyx.onrender.com" target="_blank" rel="noreferrer"><h3>WebGuard ↗</h3><p>Live web vulnerability scanner for identifying security issues, including misconfigurations and common web vulnerabilities.</p><div class="tags"><span class="tag">Web Security</span><span class="tag">Scanner</span><span class="tag">Live Demo</span></div></a>
 <a class="card" href="https://github.com/Salma1604ltsu/web-application-security-assessment" target="_blank" rel="noreferrer"><h3>Web Application Security Assessment ↗</h3><p>Assessment covering SQLi, XSS, CSRF, IDOR and authentication bypass, with OWASP Top 10 risk ranking and exploit-chain documentation.</p><div class="tags"><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span><span class="tag">SQLMap</span></div></a>
 <a class="card" href="https://github.com/Salma1604ltsu/reconnaissance-and-exploitation" target="_blank" rel="noreferrer"><h3>Reconnaissance & Exploitation ↗</h3><p>Practical offensive-security work focused on reconnaissance, enumeration and exploitation workflows.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">Metasploit</span></div></a>
@@ -95,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 </div></div></section>
 
 <section id="skills"><div class="container">
-<div class="head"><div class="eyebrow">04 / Skills</div><h2>Security, GRC & networking skills</h2><p>Technical and governance-focused skills aligned with cybersecurity, VAPT, SOC, GRC and network-security roles.</p></div>
+<div class="head"><div class="eyebrow">05 / Skills</div><h2>Security, GRC & networking skills</h2><p>Technical and governance-focused skills aligned with cybersecurity, VAPT, SOC, GRC and network-security roles.</p></div>
 <div class="grid">
 <div class="card"><h3>VAPT & SOC</h3><div class="tags"><span class="tag">VAPT</span><span class="tag">Web Application Security</span><span class="tag">SOC Operations</span><span class="tag">Threat Detection</span><span class="tag">Incident Handling</span><span class="tag">Vulnerability Assessment</span><span class="tag">Penetration Testing</span><span class="tag">CTF</span></div></div>
 <div class="card"><h3>Tools</h3><div class="tags"><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span><span class="tag">SQLMap</span><span class="tag">Nikto</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">BloodHound</span><span class="tag">Splunk</span><span class="tag">TryHackMe</span><span class="tag">Hack The Box</span></div></div>
@@ -105,18 +118,18 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 </div></div></section>
 
 <section id="credentials"><div class="container">
-<div class="head"><div class="eyebrow">05 / Credentials</div><h2>Certifications & achievements</h2><p>Certifications and courses currently listed on my profile. Certification links point to my LinkedIn profile for verification.</p></div>
+<div class="head"><div class="eyebrow">06 / Credentials</div><h2>Certifications & achievements</h2><p>Certifications and courses currently listed on my profile. Certification links point to my LinkedIn profile for verification.</p></div>
 <div class="grid">
 <a class="card" href="https://www.linkedin.com/in/salma-ahmed-b511952b8/" target="_blank" rel="noreferrer"><h3>ISO/IEC 27701:2025 Lead Auditor ↗</h3><p>Lead Auditor credential focused on privacy information management and related audit practices.</p><div class="tags"><span class="tag">ISO 27701</span><span class="tag">Privacy</span><span class="tag">Audit</span></div></a>
 <a class="card" href="https://www.linkedin.com/in/salma-ahmed-b511952b8/" target="_blank" rel="noreferrer"><h3>Certified Red Team Operations Management (CRTOM) ↗</h3><p>Certified Red Team Operations Management credential.</p><div class="tags"><span class="tag">Red Team</span><span class="tag">Offensive Security</span></div></a>
 <a class="card" href="https://www.linkedin.com/in/salma-ahmed-b511952b8/" target="_blank" rel="noreferrer"><h3>Introduction to IoT ↗</h3><p>Course listed in my current profile credentials.</p><div class="tags"><span class="tag">IoT</span><span class="tag">Security</span></div></a>
 <a class="card" href="https://www.linkedin.com/in/salma-ahmed-b511952b8/" target="_blank" rel="noreferrer"><h3>Python Course ↗</h3><p>Python course listed in my current profile credentials.</p><div class="tags"><span class="tag">Python</span><span class="tag">Programming</span></div></a>
 <a class="card" href="https://www.linkedin.com/in/salma-ahmed-b511952b8/" target="_blank" rel="noreferrer"><h3>Bug Bounty Hunting & Web Security Testing From Scratch ↗</h3><p>Practical web security and bug bounty course listed in my current profile credentials.</p><div class="tags"><span class="tag">Bug Bounty</span><span class="tag">Web Security</span></div></a>
-<div class="card"><h3>TryHackMe Top 1%</h3><p>Top 1% globally with 350+ rooms completed, reflecting continued hands-on security practice.</p><div class="tags"><span class="tag">TryHackMe</span><span class="tag">Hands-on Labs</span></div></div>
+<div class="card"><h3>TryHackMe Top 1%</h3><p>Top 1% globally with 410+ rooms completed, reflecting continued hands-on security practice.</p><div class="tags"><span class="tag">TryHackMe</span><span class="tag">Hands-on Labs</span></div></div>
 </div></div></section>
 
 <section id="contact"><div class="container">
-<div class="head"><div class="eyebrow">06 / Contact</div><h2>Let's connect.</h2><p>Open to cybersecurity, VAPT, SOC, GRC, network security and network engineering opportunities.</p></div>
+<div class="head"><div class="eyebrow">07 / Contact</div><h2>Let's connect.</h2><p>Open to cybersecurity, VAPT, SOC, GRC, network security and network engineering opportunities.</p></div>
 <div class="contact">
 <a href="mailto:salmacyber2025@gmail.com"><strong>Email</strong><span>salmacyber2025@gmail.com</span></a>
 <a href="https://github.com/Salma1604ltsu" target="_blank" rel="noreferrer"><strong>GitHub</strong><span>github.com/Salma1604ltsu</span></a>
