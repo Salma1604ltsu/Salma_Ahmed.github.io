@@ -111,7 +111,20 @@ h1{font-size:76px;letter-spacing:-4px}h2{font-size:34px}.lede{font-size:18px;mar
 .hero-inner{padding:40px 0}.name,.label{font-family:monospace}.brand span,.primary,.primary:hover{color:#081007}.brand span{border-radius:5px}
 .button{background:transparent;border-color:#485448;border-radius:6px}.primary,.primary:hover{background:var(--green);border-color:var(--green)}.button:hover,.card:hover{box-shadow:0 8px 30px #96ff5315;border-color:var(--green)}
 .focus{background:transparent}.focus li{border-color:#4a7538}.timeline article{border-color:#37552b}.timeline article:before{border-color:var(--background)}.card,.resume-panel{background:var(--surface);border-color:var(--border)}.tags li{color:#b8f996;background:#1a2b15}.art{display:block}
-@media(max-width:760px){.hero-inner{padding:32px 0 12px}.art{margin-top:20px}}</style>
+@media(max-width:760px){.hero-inner{padding:32px 0 12px}.art{margin-top:20px}}#projects [hidden]{display:none}
+.workfilters,.worklinks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.workfilters{margin:22px 0 0}
+.workfilters button{font:600 14px system-ui;color:var(--ink);background:var(--surface);border:1px solid #475449;border-radius:22px;padding:10px 17px;cursor:pointer}
+.workfilters button[aria-pressed=true]{color:var(--background);background:var(--green);border-color:var(--green)}
+.workfilters button:is(:hover,:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.workfilters span{margin-left:auto;font-size:14px;color:var(--muted)}
+.worklinks{margin-top:auto;padding-top:18px;gap:18px;font-weight:650}
+.worklinks .button{margin:0;min-height:40px}
+.allrepos{display:inline-block;margin-top:26px;font-weight:650}
+#projects .card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){#projects .project-grid{grid-template-columns:1fr}.workfilters span{width:100%}.workfilters button{padding:10px 13px}}
+@media print{#projects .workfilters{display:none}#projects article[hidden]{display:flex}}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -164,20 +177,95 @@ h1{font-size:76px;letter-spacing:-4px}h2{font-size:34px}.lede{font-size:18px;mar
     </section>
 
     <section class="shell section" id="projects">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <article class="card"><p class="label">Web security · Scanner</p><h3>WebGuard</h3><p>A web vulnerability scanner that highlights common security issues and configuration errors.</p><a class="button primary" style="padding:.6rem 1rem;text-decoration:none" href="https://webguard-ygyx.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="WebGuard Live Demo (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">VAPT · Lab write-up</p><h3>TryHackMe – Re-Testing</h3><p>Documented how to verify security fixes, spot incomplete remediation, and report findings with evidence from a TryHackMe lab.</p><ul class="tags"><li>Manual testing</li><li>Remediation</li><li>Security reporting</li></ul><a href="https://github.com/Salma1604ltsu/TryHackMe-Re-Testing-Writeup" target="_blank" rel="noopener noreferrer">Read write-up on GitHub <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Security operations · Lab</p><h3>ThreatLens</h3><p>Review synthetic events, investigate alerts and track incidents with separate analyst and viewer access.</p><ul class="tags"><li>FastAPI</li><li>SQLite</li><li>Testing</li></ul><a href="https://github.com/Salma1604ltsu/ThreatLens">View ThreatLens <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Defensive analysis · Prototype</p><h3>Malware Detection System</h3><p>Combines static file screening with an optional Windows PE model. Offline tests cover API handling and file validation.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Static analysis</li></ul><a href="https://github.com/Salma1604ltsu/malware-detection-system">View Malware Detection System <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Application security · Lab report</p><h3>Web Application Security Assessment</h3><p>Documented SQL injection, stored cross-site scripting, and cross-site request forgery findings in a training app. The report connects lab evidence to potential impact and remediation.</p><ul class="tags"><li>Burp Suite</li><li>OWASP ZAP</li><li>sqlmap</li></ul><a href="https://github.com/Salma1604ltsu/web-application-security-assessment">View assessment <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Security operations · Prototype</p><h3>SOC Sentinel</h3><p>FastAPI dashboard for submitting security events, reviewing alerts from detection rules, and marking alerts resolved. Persists event and alert records with SQLAlchemy.</p><ul class="tags"><li>FastAPI</li><li>SQLite</li><li>JavaScript</li></ul><a href="https://github.com/Salma1604ltsu/SOC-Sentinel">View SOC Sentinel <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Cyber risk · Prototype</p><h3>RiskLens GRC</h3><p>A FastAPI backend scores risks and stores controls, evidence, and remediation records. The React workspace includes asset registration, evidence tracking, reports and role-based audit views.</p><ul class="tags"><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul><a href="https://github.com/Salma1604ltsu/risklens-grc-platform">View RiskLens <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Endpoint monitoring · Python utility</p><h3>Network Interface Monitor</h3><p>Samples CPU use and aggregate network I/O counters. Prints alerts when CPU use or combined transfer rate crosses a threshold.</p><ul class="tags"><li>Python</li><li>psutil</li><li>Host telemetry</li></ul><a href="https://github.com/Salma1604ltsu/network-interface-monitor">View monitor <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Blue team · Lab report</p><h3>Monitoring and Incident Response</h3><p>A documented lab covering log collection, alert investigation and incident response with Splunk and Wireshark.</p><ul class="tags"><li>Splunk</li><li>Wireshark</li></ul><a href="https://github.com/Salma1604ltsu/monitoring-and-incident-response">View Monitoring and Incident Response <span aria-hidden="true">↗</span></a></article>
-        <article class="card"><p class="label">Network inventory · Lab</p><h3>Zabbix Device Scanner</h3><p>A standalone Python desktop exercise in local network inventory and troubleshooting. It runs independently of Zabbix Server.</p><ul class="tags"><li>Python</li><li>Tkinter</li></ul><a href="https://github.com/Salma1604ltsu/zabbix-device-scanner">View Zabbix Device Scanner <span aria-hidden="true">↗</span></a></article>
+      <h2>Selected projects</h2>
+      <div class="workfilters" role="group" aria-label="Filter projects by area" hidden>
+        <button type="button" data-area="all" aria-pressed="true">All projects</button>
+        <button type="button" data-area="soc" aria-pressed="false">SOC</button>
+        <button type="button" data-area="vapt" aria-pressed="false">VAPT</button>
+        <button type="button" data-area="grc" aria-pressed="false">GRC</button>
+        <button type="button" data-area="network" aria-pressed="false">Network Security</button>
+        <span role="status"></span>
       </div>
+      <div class="project-grid">
+        <article class="card" data-areas="vapt">
+          <p class="label">Application security</p><h3>WebGuard 2.0</h3>
+          <p>Built a Flask dashboard that groups web configuration findings by severity and pairs each finding with a remediation recommendation.</p>
+          <ul class="tags"><li>Python</li><li>Flask</li><li>HTTP security</li></ul>
+          <div class="worklinks"><a class="button primary" href="https://webguard-ygyx.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="WebGuard Live Demo">Live Demo ↗</a><a href="https://github.com/Salma1604ltsu/project2026" target="_blank" rel="noopener noreferrer">View code ↗</a></div>
+        </article>
+        <article class="card" data-areas="vapt grc">
+          <p class="label">Lab write-up</p><h3>TryHackMe – Re-Testing</h3>
+          <p>Documented how to compare evidence before and after a fix, identify partial remediation and explain why a finding should stay open.</p>
+          <ul class="tags"><li>VAPT</li><li>HTTP evidence</li><li>Reporting</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/TryHackMe-Re-Testing-Writeup" target="_blank" rel="noopener noreferrer">Read write-up ↗</a></div>
+        </article>
+        <article class="card" data-areas="soc">
+          <p class="label">Incident investigation</p><h3>ThreatLens</h3>
+          <p>Built a dashboard that turns simulated events into alerts and incident records. Five local tests covered detection, incident tracking and access permissions.</p>
+          <ul class="tags"><li>FastAPI</li><li>SQLite</li><li>Python</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/ThreatLens" target="_blank" rel="noopener noreferrer">Explore ThreatLens ↗</a></div>
+        </article>
+        <article class="card" data-areas="grc">
+          <p class="label">Risk and compliance</p><h3>RiskLens GRC</h3>
+          <p>Connected asset records to risk scores, evidence and remediation owners. Tested analyst and manager workflows in a browser using PostgreSQL.</p>
+          <ul class="tags"><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/risklens-grc-platform" target="_blank" rel="noopener noreferrer">Explore RiskLens ↗</a></div>
+        </article>
+        <article class="card" data-areas="soc">
+          <p class="label">Security monitoring</p><h3>SOC Sentinel</h3>
+          <p>Built a rule-based alert queue. In a browser test, four simulated failed sign-ins triggered an alert. Resolving it returned the open count to zero.</p>
+          <ul class="tags"><li>Python</li><li>SQLAlchemy</li><li>JWT</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/SOC-Sentinel" target="_blank" rel="noopener noreferrer">View SOC dashboard code ↗</a></div>
+        </article>
+        <article class="card" data-areas="soc">
+          <p class="label">File triage prototype</p><h3>Malware Detection System</h3>
+          <p>Separated Windows executable classification from document and URL screening. Seven offline API tests checked input handling. Model accuracy remains unverified.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>LightGBM</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/malware-detection-system" target="_blank" rel="noopener noreferrer">View code and tests ↗</a></div>
+        </article>
+        <article class="card" data-areas="soc network">
+          <p class="label">Blue team lab</p><h3>Monitoring and Incident Response</h3>
+          <p>Reviewed network activity and login anomalies in a controlled lab. Documented the incident classification, containment decisions and follow-up in a report with four screenshots.</p>
+          <ul class="tags"><li>Splunk</li><li>Wireshark</li><li>Log analysis</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/monitoring-and-incident-response" target="_blank" rel="noopener noreferrer">View incident report ↗</a></div>
+        </article>
+        <article class="card" data-areas="vapt">
+          <p class="label">Application security lab</p><h3>Web Application Security Assessment</h3>
+          <p>Reviewed SQL injection, stored XSS and CSRF in a training environment. The assessment report connects observations to potential impact and recommended fixes.</p>
+          <ul class="tags"><li>Burp Suite</li><li>OWASP ZAP</li><li>Reporting</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/web-application-security-assessment" target="_blank" rel="noopener noreferrer">View assessment ↗</a></div>
+        </article>
+        <article class="card" data-areas="network soc">
+          <p class="label">Endpoint monitoring</p><h3>Network Interface Monitor</h3>
+          <p>Corrected the traffic rate calculation by dividing byte changes by measured time. Three tests covered normal traffic, counter resets and zero elapsed time.</p>
+          <ul class="tags"><li>Python</li><li>psutil</li><li>Unit testing</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/network-interface-monitor" target="_blank" rel="noopener noreferrer">View monitor and tests ↗</a></div>
+        </article>
+        <article class="card" data-areas="network">
+          <p class="label">Network inventory lab</p><h3>Zabbix Device Scanner</h3>
+          <p>Created a standalone desktop tool for comparing local device responses with an expected inventory. It displays hostnames and response times independently of Zabbix Server.</p>
+          <ul class="tags"><li>Python</li><li>Tkinter</li><li>Networking</li></ul>
+          <div class="worklinks"><a href="https://github.com/Salma1604ltsu/zabbix-device-scanner" target="_blank" rel="noopener noreferrer">View inventory project ↗</a></div>
+        </article>
+      </div>
+      <a class="allrepos" href="https://github.com/Salma1604ltsu?tab=repositories">Browse all repositories on GitHub ↗</a>
     </section>
+    <script>
+    (() => {
+      const filters = document.querySelector('.workfilters');
+      const cards = [...document.querySelectorAll('#projects [data-areas]')];
+      const buttons = filters.querySelectorAll('button');
+      function filter(button) {
+        const area = button.dataset.area;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        cards.forEach(c => c.hidden = area !== 'all' && !c.dataset.areas.split(' ').includes(area));
+        filters.querySelector('[role=status]').textContent = cards.filter(c => !c.hidden).length + ' of ' + cards.length + ' projects';
+      }
+      buttons.forEach(b => b.addEventListener('click', () => filter(b)));
+      filter(buttons[0]);
+      filters.hidden = false;
+    })();
+    </script>
 
     <section class="shell section split" id="skills">
       <h2>Skills</h2>
